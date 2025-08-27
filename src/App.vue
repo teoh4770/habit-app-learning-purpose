@@ -1,11 +1,10 @@
-<script setup></script>
+<script setup>
+
+import HabitsComponent from '@/components/HabitsComponent.vue'
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <HabitsComponent />
 </template>
 
 <style scoped></style>
