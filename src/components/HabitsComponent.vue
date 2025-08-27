@@ -8,7 +8,6 @@ import { ref } from 'vue'
  * @property {string} name
  * @property {boolean} completed
  */
-
 const habits = ref([
   {
     id: uuid(),
@@ -27,6 +26,8 @@ const habits = ref([
   },
 ])
 
+const nameInput = ref("");
+
 function uuid() {
   let uuid = ''
   for (let i = 0; i < 32; i++) {
@@ -42,12 +43,14 @@ function uuid() {
 /**
  * @param {string} value
  */
-function addHabit(value) {
+function addHabit() {
   habits.value.push({
     id: uuid(),
-    name: value,
+    name: nameInput.value,
     completed: false,
   })
+
+  nameInput.value = "";
 }
 
 /**
@@ -62,6 +65,15 @@ function toggleHabit(index, value) {
 <template>
   <main>
     <p>a list of habits</p>
+
+    <!--  Adding a form  -->
+    <form @submit.prevent="addHabit">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input name="name-input" id="name" type="text" v-model="nameInput" />
+      </div>
+      <button type="submit">Add new habit</button>
+    </form>
 
     <ul class="habit-list">
       <HabitItem

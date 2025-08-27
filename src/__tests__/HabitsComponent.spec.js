@@ -28,5 +28,19 @@ describe('HabitsComponent', () => {
     expect(habitItem.props().habit.completed).toBe(true);
   });
 
+  it('add a new habit to the habit list', async () => {
+    const wrapper = mount(HabitsComponent);
+    const nameInput = wrapper.find("input[name='name-input']");
+    const form = wrapper.find("form");
+
+    const initialHabitItemsAmount = wrapper.findAllComponents(HabitItem).length;
+
+    await nameInput.setValue('A new habit');
+    await form.trigger('submit');
+
+    const updatedHabitList = wrapper.findAllComponents(HabitItem)
+    expect(updatedHabitList.length).toBe(initialHabitItemsAmount + 1);
+    expect(updatedHabitList[updatedHabitList.length-1].props().habit.name).toBe('A new habit');
+  })
 })
 
